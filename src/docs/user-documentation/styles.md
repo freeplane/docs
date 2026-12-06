@@ -42,7 +42,7 @@ Here's the order of precedence in applying the different layers.
 
 `Default` is the base layer. 
 Whatever property is set on that layer will either shine through or be overwritten by the next layer put on top of `Default`.
-If `Apply level styles` is enabled, any formatting property (e.g. background color) set on an `Automatic leve style` (e.g. `Level 1`), will override properties set on `Default`.
+If `Automatic level styles` is enabled, any formatting property (e.g. background color) set on an `Automatic level style` (e.g. `Level 1`), will override properties set on `Default`.
 An `explicitly applied style` will overwrite the former two, and will be overwritten by `node individual formatting`, if set.
 
 ## Style editing
