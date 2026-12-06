@@ -45,6 +45,8 @@ Whatever property is set on that layer will either shine through or be overwritt
 If `Automatic level styles` is enabled, any formatting property (e.g. background color) set on an `Automatic level style` (e.g. `Level 1`), will override properties set on `Default`.
 An `explicitly applied style` will overwrite the former two, and will be overwritten by `node individual formatting`, if set.
 
+> Note: Applying (explicitly) a style to a node will overwrite the node's individual formatting for the properties defined in the style.
+
 ## Style editing
 
 To manage styles you need first to open the styles editor: `Styles->Edit styles`.\
