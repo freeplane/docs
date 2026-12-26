@@ -2,10 +2,10 @@
 
 AI integration is available starting with Freeplane version `1.13.1`.
 
-The newer features linked from this page — prompts, model-parameter
-controls, editor attachment, AI-owned script review, formula-editing
-controls, and script-facing AI requests — require Freeplane `1.13.3` or
-later.
+Prompts, model parameters, editor attachment, AI-owned script review,
+formula editing and AI requests from scripts require Freeplane
+`1.13.3` or later. The provider setup below applies to
+**Freeplane 1.13.6** and later.
 
 ## Benefits and risks
 
@@ -31,30 +31,28 @@ before enabling them.
 
 ### Configure AI in Preferences
 
-Open AI Preferences from the AI panel toolbar burger menu, then
-configure the AI options.
+Open **Preferences → Plugins → AI**. You can also open AI Preferences
+from the AI panel menu. Click **Configure** next to **AI providers**.
 
-Required user input:
+![AI providers row with Configure and Show provider name in model selector checked](../images/ai-providers-preferences.png)
 
-- For OpenRouter:
-  - `AI OpenRouter key`
-- For Gemini:
-  - `AI Gemini key`
-- For Ollama:
-  - set `AI Ollama service address` (for example
-    `http://localhost:11434` or your remote endpoint URL).
-  - optional: set `AI Ollama API key` when your Ollama endpoint
-    requires token authentication.
+In **Configure providers**, click **Select provider**. Here are two
+common setups.
 
-Notes for Ollama:
+- **OpenRouter** — Choose **OpenAI-compatible → OpenRouter**.
+  Enter your **API key** and leave the other settings unchanged.
+- **Local Ollama** — Start Ollama and pull a model that supports text
+  and tool calls. Choose **Ollama** and enter `http://localhost:11434`
+  as the **Service address**. Clear **API key required** if your
+  server accepts requests without a key.
 
-- Ollama is available only when `AI Ollama service address` is set.
-- When `AI Ollama API key` is non-empty, Freeplane sends
-  `Authorization: Bearer <key>` for Ollama chat and model discovery
-  requests.
+Click **OK** in Configure providers, then **OK** in Preferences.
+Open the AI panel and select a model. If the list is empty, see
+[AI integration troubleshooting](ai-integration-troubleshooting.md).
 
-If configuration is missing, chat shows:
-`No AI provider is configured.`
+See [Configuring AI providers](configuring-ai-providers.md) for
+OpenAI, Gemini, Requesty, custom services, multiple accounts and
+settings supplied as JSON.
 
 ### Important AI controls
 

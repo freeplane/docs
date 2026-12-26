@@ -164,7 +164,32 @@ For `askAi(...)`, unset model-configuration fields inherit the current
 model defaults. For `runAiPrompt(...)`, unset fields inherit the saved
 prompt configuration where that prompt has a value.
 
-Explicit model-configuration example:
+### Choose a provider configuration
+
+From Freeplane 1.13.6, use a configuration UUID to select one specific
+account, even if you rename it. Open **Preferences → Plugins → AI**,
+click **Configure** next to **AI providers**, select the account and
+click **Copy UUID**. Replace both example values with the copied UUID
+and a model ID offered by that account.
+
+```groovy
+import org.freeplane.api.ai.AiModelSelection
+
+def account = "f4902c08-1263-4f82-88ac-98a720045b35"
+def selection = AiModelSelection.explicit(account, "gemini-2.5-flash")
+```
+
+Use `.modelSelection(selection)` in the builder below. A UUID selects
+only that configuration. For any other first argument, Freeplane first
+looks for an exact display name, then a built-in provider identifier
+such as `gemini` or `openrouter`. At each step, the first match in
+Preferences order wins. A display name of `gemini` therefore takes
+precedence over the built-in identifier in the following example.
+
+Use the model ID alone, without the provider label shown in the selector.
+See [Configuring AI providers](../ai/configuring-ai-providers.md).
+
+### Request a model by provider name
 
 ```groovy
 import java.time.Duration

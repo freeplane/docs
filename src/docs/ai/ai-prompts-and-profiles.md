@@ -134,6 +134,13 @@ temperature, and tool settings.
 
 ## Prompt/profile model parameters and tools
 
+From Freeplane 1.13.6, an explicit model choice identifies both the
+[provider configuration](configuring-ai-providers.md) and the model ID.
+Renaming the configuration or hiding provider names keeps the same
+account selected. If you delete the configuration or it stops offering
+that model, the saved choice appears as **unavailable**. Edit the
+prompt or profile to select a replacement or use the current chat model.
+
 A prompt can use:
 
 - the current chat model, thinking effort, temperature, and tool

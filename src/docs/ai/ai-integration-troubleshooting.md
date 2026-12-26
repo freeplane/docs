@@ -2,17 +2,15 @@
 
 ## Start here
 
-If AI does not respond as expected, open AI Preferences (from the AI
-panel burger menu) and check:
+In Freeplane 1.13.6 and later, open **Preferences → Plugins → AI**,
+click **Configure** beside **AI providers** and select the account
+on the left. Check the service address, key and model list. Click
+**OK** in both dialogs to apply changes. See
+[Configuring AI providers](configuring-ai-providers.md) for examples.
 
-- the key for your provider (`AI OpenRouter key` or `AI Gemini key`),
-- provider-specific options you use (for Ollama:
-  `AI Ollama service address`, and if required
-  `AI Ollama API key`),
-- model selection,
-- model parameters if you use them (`AI thinking effort`,
-  `AI temperature`),
-- `AI tool availability`.
+In the AI panel, check the selected account and model, thinking
+effort and temperature. If a tool is missing, check **AI tool
+availability** in AI Preferences.
 
 For prompts, editor attachment, AI-owned script review, and formula
 editing features, use Freeplane `1.13.3` or later.
@@ -32,21 +30,49 @@ Risks:
 
 ## Messages you may see
 
-- `No AI provider is configured.`
-  - Required provider settings are missing.
-- `Missing AI model selection.`
-  - No model is selected yet.
-- `Missing OpenRouter key setting.`
-  - OpenRouter is selected but the key is empty.
-- `No AI provider is configured.`
-  - For Ollama, ensure `AI Ollama service address` is set.
-- Ollama model list/chat request fails with unauthorized or forbidden.
-  - Check `AI Ollama API key` and verify it is valid for your endpoint.
-- Ollama model list/chat request fails with connection errors.
-  - Verify `AI Ollama service address` is reachable and correctly
-    formatted, including protocol and port.
-- `Unknown AI provider selection.`
-  - Re-check provider settings in Preferences.
+- `No AI provider is configured.` Check **Service address**. A blank
+  address disables the account. A missing required key prevents
+  discovery and chat, even if you saved the account successfully.
+- `Select an AI model before running a request.` Choose an account
+  and model in the AI panel.
+- `Select an available AI model.` or
+  `Select an available AI model before running this prompt.` The saved
+  account or model may no longer be available. Select a replacement
+  in chat or edit the saved prompt or profile.
+- `Provider settings were not loaded because this preferences file has no configuration UUIDs.`
+  The file uses the older provider fields. Upgrade the original
+  installation and save its preferences again, or add the accounts
+  manually. Other preferences can still load.
+
+## A model is missing
+
+1. If accounts look identical, enable **Show provider name in model
+   selector** in AI Preferences.
+2. Check **Models** and **Discovery URL**. A blank URL leaves only
+   exact IDs available. With discovery enabled, adding a wildcard
+   makes even exact IDs subject to discovery and filtering.
+3. Check the [capability source](configuring-ai-providers.md#check-model-capabilities).
+   A private model may be absent from the default OpenRouter catalog.
+   Choose **None** to skip the extra check and review the **Discovery
+   filter**, which still applies.
+4. For Ollama, check that you have pulled the model and that
+   `/api/show` reports both `completion` and `tools`. Freeplane skips
+   the model if that request fails.
+
+## Connection or authentication fails
+
+- **Connection error** — Check that the server is running and verify
+  the protocol, host, port and base path. For local Ollama, try
+  `http://localhost:11434`. Clear **API key required** only if the
+  server accepts requests without a key.
+- **Unauthorized or forbidden** — Verify the address and the key for
+  that account. Clearing **API key required** still sends a supplied
+  key. Discovery receives the key only if its URL has the same scheme,
+  host and effective port as the service.
+- **Missing key after loading preferences or an interrupted save** —
+  Preferences exports exclude API keys. Freeplane also treats a key
+  as missing if its saved records disagree. Check the destination
+  before re-entering the key.
 
 ## Prompts and profiles
 

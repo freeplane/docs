@@ -57,11 +57,19 @@ settings.
 The AI panel top bar contains the model selector and the thinking-effort
 selector. The panel menu contains the `Temperature` submenu.
 
-- Model selection chooses the provider/model used for ordinary chat.
+- Model selection chooses the account and model for ordinary chat.
+  From Freeplane 1.13.6, the selector shows the provider's display
+  name by default. If two accounts offer the same model, give them
+  distinct names such as `Work` and `Personal`.
 - Thinking effort uses Freeplane's provider-independent levels: `Max`,
   `Extra high`, `High`, `Medium`, `Low`, `Minimal`, and `None`.
 - Temperature can be `Model default`, one of the numeric presets, or a
   custom numeric value.
+
+To hide the names, clear **Show provider name in model selector** in
+**Preferences → Plugins → AI**. This also affects prompts and profiles.
+Your selection stays the same, but two entries can look identical.
+See [Configuring AI providers](configuring-ai-providers.md).
 
 Providers and models do not all support the same thinking controls. When
 needed, Freeplane maps the selected thinking effort to the closest

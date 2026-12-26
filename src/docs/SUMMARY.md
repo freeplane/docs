@@ -9,6 +9,7 @@
   - [Command-line options and configuration](getting-started/Command-line_options_and_configuration.md)
   - [Extend with add-ons](getting-started/Add-ons_(install).md)
 - [AI integration: getting started](ai/ai-integration-getting-started.md)
+  - [Configuring AI providers](ai/configuring-ai-providers.md)
   - [AI chat workflows](ai/ai-chat-workflows.md)
   - [AI prompts and profiles](ai/ai-prompts-and-profiles.md)
   - [AI formulas and script editing](ai/ai-formulas-and-script-editing.md)
