@@ -513,6 +513,20 @@ Works with Freeplane version 1.7.10 and above.
 
 [Download Script Execution On Mindmap Open](https://github.com/macmarrum/freeplane-ScriptExecutionOnMindmapOpen/releases)
 
+## ![](../images/Automatio-icon.png ':size=40') Automatio
+**by [Automatio](https://automatio.ai)**
+
+This add-on looks things up on the web for your map. The answers come from a large language model at automatio.ai that searches the web, so they can be wrong, and each one comes with a link to its source.
+
+* *Ask the web ...* asks a question about the selected node. The answer comes as child nodes, one fact in each, linked to the page it is from.
+* *Look up attributes ...* finds the same facts for all selected nodes and writes them into their attributes.
+
+It needs an API key from [automatio.ai](https://automatio.ai), a commercial service that is free to start. Works with Freeplane 1.10.6 and above.
+
+[Download v1.0.0](https://github.com/automatio-co/automatio-freeplane/releases/download/v1.0.0/automatio-v1.0.0.addon.mm)
+
+[Pictures, usage and source code](https://github.com/automatio-co/automatio-freeplane)
+
 <br/>
 
 # For developers
